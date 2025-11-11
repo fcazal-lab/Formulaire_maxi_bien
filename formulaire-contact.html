@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Souhaitez-vous être recontacté ?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .question {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        input[type="tel"],
+        input[type="email"],
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-yes {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-yes:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-no {
+            background: #f0f0f0;
+            color: #666;
+        }
+        
+        .btn-no:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+        
+        .success-message {
+            display: none;
+            background: #4caf50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .error-message {
+            color: #f44336;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .question {
+                font-size: 18px;
+            }
+            
+            .buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>MaxiBien</h1>
+        <p class="subtitle">Nous sommes là pour vous accompagner</p>
+        
+        <div class="question">
+            SOUHAITEZ-VOUS ÊTRE RECONTACTÉ ?
+        </div>
+        
+        <form id="contactForm">
+            <!-- Clé Web3Forms - REMPLACER PAR VOTRE CLÉ -->
+            <input type="hidden" name="access_key" value="a5f80194-faba-4311-85f3-c5797d736aa6">
+            
+            <!-- Champ caché pour la réponse Oui/Non -->
+            <input type="hidden" name="reponse" id="reponseField" value="">
+            
+            <div class="form-group">
+                <label for="nom">Votre nom complet *</label>
+                <input type="text" id="nom" name="nom" required placeholder="Ex: Jean Dupont">
+                <div class="error-message" id="nomError">Veuillez entrer votre nom</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="telephone">Votre numéro de téléphone *</label>
+                <input type="tel" id="telephone" name="telephone" required placeholder="Ex: 06 12 34 56 78">
+                <div class="error-message" id="telError">Veuillez entrer un numéro valide</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Votre email (optionnel)</label>
+                <input type="email" id="email" name="email" placeholder="Ex: jean.dupont@email.fr">
+            </div>
+            
+            <div class="buttons">
+                <button type="button" class="btn-yes" onclick="submitForm('OUI')">✓ OUI</button>
+                <button type="button" class="btn-no" onclick="submitForm('NON')">✗ NON</button>
+            </div>
+        </form>
+        
+        <div class="success-message" id="successMessage">
+            <h3>✓ Merci !</h3>
+            <p>Votre réponse a bien été enregistrée.</p>
+        </div>
+    </div>
+
+    <script>
+        function submitForm(reponse) {
+            // Récupérer les valeurs
+            const nom = document.getElementById('nom').value.trim();
+            const telephone = document.getElementById('telephone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            
+            // Validation
+            let isValid = true;
+            
+            if (!nom) {
+                document.getElementById('nomError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('nomError').style.display = 'none';
+            }
+            
+            if (!telephone) {
+                document.getElementById('telError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('telError').style.display = 'none';
+            }
+            
+            if (!isValid) return;
+            
+            // Définir la réponse
+            document.getElementById('reponseField').value = reponse;
+            
+            // Soumettre le formulaire
+            const form = document.getElementById('contactForm');
+            const formData = new FormData(form);
+            
+            // Envoyer à Web3Forms
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Masquer le formulaire
+                    form.style.display = 'none';
+                    // Afficher le message de succès
+                    document.getElementById('successMessage').style.display = 'block';
+                    
+                    // Redirection optionnelle après 2 secondes
+                    // setTimeout(() => {
+                    //     window.location.href = 'https://metrecash.my.canva.site/maxibien';
+                    // }, 2000);
+                } else {
+                    alert('Une erreur est survenue. Veuillez réessayer.');
+                }
+            })
+            .catch(error => {
+                console.error('Erreur:', error);
+                alert('Une erreur est survenue. Veuillez réessayer.');
+            });
+        }
+    </script>
+</body>
+</html>
